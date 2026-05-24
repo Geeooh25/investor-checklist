@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Startup Capital Readiness Suite | Term Sheet + Valuation + Checklist</title>
+    <!-- html2pdf bundle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="main-header">
+        <h1><i class="fas fa-rocket"></i> Founder Capital Readiness Suite</h1>
+        <div class="subhead">Term Sheet Generator + Valuation Multipliers + Investor Readiness Checklist (with progress & recommendations)</div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- COLUMN 1: Investment Term Sheet -->
+        <div class="card col-term">
+            <div class="card-header">
+                <h2><i class="fas fa-file-signature"></i> Term Sheet Builder</h2>
+                <div class="flex-btns">
+                    <button id="copyTermBtn" class="btn-outline"><i class="fas fa-copy"></i> Copy</button>
+                    <button id="pdfTermBtn" class="btn-primary"><i class="fas fa-download"></i> PDF</button>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="form-grid">
+                    <div class="input-group"><label>🏢 Company</label><input type="text" id="tsCompany" value="Nexus Robotics"></div>
+                    <div class="input-group"><label>👤 Founder</label><input type="text" id="tsFounder" value="Maya Chen"></div>
+                    <div class="input-group"><label>💰 Investor</label><input type="text" id="tsInvestor" value="Lighthouse VC"></div>
+                    <div class="input-group"><label>📊 Pre-money ($)</label><input type="number" id="tsValuation" value="14000000"></div>
+                    <div class="input-group"><label>📈 Equity %</label><input type="number" id="tsEquity" value="18" step="0.5"></div>
+                    <div class="input-group"><label>⚖️ Liquidation</label><select id="tsLiquidation"><option>1x Non-participating</option><option selected>1x Participating</option></select></div>
+                    <div class="input-group"><label>🪑 Board Seats</label><input type="number" id="tsBoard" value="2"></div>
+                    <div class="input-group"><label>⏳ Vesting</label><select id="tsVesting"><option>4-year with 1-year cliff</option><option selected>3-year no cliff</option></select></div>
+                    <div class="input-group"><label>🛡️ Anti-dilution</label><select id="tsAnti"><option selected>Weighted average</option><option>Full ratchet</option></select></div>
+                    <div class="input-group"><label>📋 Pro-rata</label><select id="tsProRata"><option selected>Full pro-rata</option><option>No pro-rata</option></select></div>
+                    <div class="input-group"><label>🤝 Drag/Tag</label><select id="tsDrag"><option selected>Standard drag & tag</option><option>Enhanced tag along</option></select></div>
+                    <div class="input-group"><label>✍️ Co. Signatory</label><input type="text" id="tsSignCo" value="Maya Chen, CEO"></div>
+                    <div class="input-group"><label>✍️ Investor Signatory</label><input type="text" id="tsSignInv" value="David Park, Partner"></div>
+                    <div class="input-group"><label>📅 Date</label><input type="date" id="tsDate" value="2025-06-10"></div>
+                    <div class="input-group full-span"><label>📝 Notes</label><textarea id="tsNotes" rows="1" placeholder="Special terms">Founder vesting acceleration on change of control.</textarea></div>
+                </div>
+                <div id="termSheetPreviewArea" class="term-preview">Loading preview...</div>
+            </div>
+        </div>
+
+        <!-- COLUMN 2: Valuation Multipliers -->
+        <div class="card col-valuation">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-line"></i> Valuation Multipliers</h2>
+                <button id="resetValuationBtn" class="btn-outline"><i class="fas fa-sync-alt"></i> Reset</button>
+            </div>
+            <div class="card-content">
+                <div class="form-grid">
+                    <div class="input-group"><label>💰 ARR ($)</label><input type="number" id="arr" value="5600000" step="100000"></div>
+                    <div class="input-group"><label>📈 Growth (%)</label><input type="number" id="growth" value="92" step="5"></div>
+                    <div class="input-group"><label>📉 Churn (%)</label><input type="number" id="churn" value="2.2" step="0.5"></div>
+                    <div class="input-group"><label>💵 EBITDA (%)</label><input type="number" id="ebitda" value="18" step="2"></div>
+                    <div class="input-group"><label>🏭 Industry</label><select id="industry"><option>SaaS</option><option selected>AI/ML</option><option>Fintech</option><option>Healthtech</option></select></div>
+                    <div class="input-group"><label>🌍 Geography</label><select id="geo"><option selected>North America</option><option>Europe</option><option>Asia-Pacific</option></select></div>
+                    <div class="input-group"><label>🚀 Stage</label><select id="stage"><option>Seed</option><option>Series A</option><option selected>Series B</option><option>Growth</option></select></div>
+                </div>
+                <div class="valuation-result">
+                    <div><strong>📌 Valuation Range</strong></div>
+                    <div class="valuation-number" id="valuationEstimate">$38M - $52M</div>
+                    <div id="multiCore">Revenue multiple: 6.8x - 9.2x</div>
+                </div>
+                <div class="multi-range">
+                    <div class="range-card"><strong id="lowMultiple">6.2x</strong><br>Low</div>
+                    <div class="range-card"><strong id="midMultiple">7.8x</strong><br>Median</div>
+                    <div class="range-card"><strong id="highMultiple">9.5x</strong><br>High</div>
+                </div>
+                <canvas id="valuationChart" width="400" height="160"></canvas>
+                <div style="margin-top: 12px; font-size:0.75rem; text-align:center;"><i class="fas fa-chart-simple"></i> Benchmarks: Similar startups trade at 6-10x ARR</div>
+                <button id="refreshValuationBtn" class="btn-primary" style="width:100%; margin-top:12px;"><i class="fas fa-calculator"></i> Recalculate</button>
+            </div>
+        </div>
+
+        <!-- COLUMN 3: Investor Readiness Checklist -->
+        <div class="card col-checklist">
+            <div class="card-header">
+                <h2><i class="fas fa-check-double"></i> Investor Readiness</h2>
+                <div class="flex-btns">
+                    <button id="exportChecklistBtn" class="btn-outline"><i class="fas fa-download"></i> Export</button>
+                    <button id="saveChecklistBtn" class="btn-primary"><i class="fas fa-save"></i> Save</button>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="progress-bar-container"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px;"><span><i class="fas fa-tasks"></i> Completion: <strong id="completionPercent">0%</strong></span><span id="itemsCount">0/0 tasks</span></div>
+                <div id="checklistContainer"></div>
+                <div id="recommendationsBox" class="rec-box"><i class="fas fa-lightbulb"></i> <strong>Recommendations</strong><br>Complete more items to get personalized advice.</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="toastMsg" class="toast-msg">✅ Done!</div>
+
+<script src="app.js"></script>
+</body>
+</html>
